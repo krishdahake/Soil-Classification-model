@@ -1,0 +1,493 @@
+{
+  "dataset": {
+    "data_dir": "Soil Types",
+    "unique_images": 139,
+    "unique_groups": 133,
+    "class_counts": {
+      "Alluvial soil": 9,
+      "Clayey soils": 29,
+      "Laterite soil": 28,
+      "Loamy soil": 17,
+      "Sandy loam": 26,
+      "Sandy soil": 30
+    },
+    "audit_log": [
+      {
+        "type": "exact_duplicate",
+        "sha256": "7e9b9ddc20dfc7ee",
+        "kept": "Alluvial soil/alluvial 2.png",
+        "dropped": [
+          "Alluvial soil/alluvial 8.png"
+        ]
+      },
+      {
+        "type": "exact_duplicate_cross_class",
+        "sha256": "239da6b97fa6ce61",
+        "kept": "Alluvial soil/alluvial 5.png",
+        "dropped": [
+          "Sandy soil/alluvial 5.png"
+        ]
+      },
+      {
+        "type": "exact_duplicate",
+        "sha256": "2297b9e0b3f85538",
+        "kept": "Alluvial soil/alluvial 7.png",
+        "dropped": [
+          "Alluvial soil/alluvial 9.png"
+        ]
+      },
+      {
+        "type": "exact_duplicate",
+        "sha256": "a498478c8a1f68f3",
+        "kept": "Laterite soil/laterite 20.png",
+        "dropped": [
+          "Laterite soil/laterite 7.png"
+        ]
+      },
+      {
+        "type": "exact_duplicate",
+        "sha256": "e1b6aedc11b6700a",
+        "kept": "Sandy soil/sandy 28.png",
+        "dropped": [
+          "Sandy soil/sandy 4.png"
+        ]
+      },
+      {
+        "type": "near_duplicate_grouped",
+        "dhash_distance": 1,
+        "pair": [
+          "Alluvial soil/alluvial 4.png",
+          "Alluvial soil/alluvial 7.png"
+        ]
+      },
+      {
+        "type": "near_duplicate_grouped",
+        "dhash_distance": 1,
+        "pair": [
+          "Clayey soils/clay 6.png",
+          "Clayey soils/clay 8.png"
+        ]
+      },
+      {
+        "type": "near_duplicate_grouped",
+        "dhash_distance": 2,
+        "pair": [
+          "Laterite soil/laterite 1.png",
+          "Laterite soil/laterite 24.png"
+        ]
+      },
+      {
+        "type": "near_duplicate_grouped",
+        "dhash_distance": 5,
+        "pair": [
+          "Laterite soil/laterite 2.png",
+          "Laterite soil/laterite 6.png"
+        ]
+      },
+      {
+        "type": "near_duplicate_grouped",
+        "dhash_distance": 0,
+        "pair": [
+          "Loamy soil/loamy 2.png",
+          "Loamy soil/loamy 4.png"
+        ]
+      },
+      {
+        "type": "near_duplicate_grouped",
+        "dhash_distance": 1,
+        "pair": [
+          "Loamy soil/loamy 6.png",
+          "Loamy soil/loamy 8.png"
+        ]
+      }
+    ]
+  },
+  "cv_config": {
+    "strategy": "StratifiedGroupKFold",
+    "n_splits": 5,
+    "n_repeats": 5,
+    "tta": "tta4"
+  },
+  "best_model": {
+    "key": "fusion_deep_ensemble",
+    "name": "3-Backbone Fusion (Soft Ensemble)",
+    "backbones": [
+      "convnext_tiny",
+      "resnet50",
+      "efficientnet_b0"
+    ],
+    "include_handcrafted": false,
+    "accuracy_mean": 0.9769312169312171,
+    "accuracy_std": 0.022612719186489418,
+    "macro_f1_mean": 0.9732239242239242,
+    "macro_f1_std": 0.02647234961079789,
+    "log_loss_mean": 0.31120547457405967,
+    "oof_accuracy": 0.9784172661870504,
+    "oof_macro_f1": 0.9723082215342277
+  },
+  "all_models": [
+    {
+      "key": "fusion_deep_ensemble",
+      "name": "3-Backbone Fusion (Soft Ensemble)",
+      "backbones": [
+        "convnext_tiny",
+        "resnet50",
+        "efficientnet_b0"
+      ],
+      "include_handcrafted": false,
+      "accuracy_mean": 0.9769312169312171,
+      "accuracy_std": 0.022612719186489418,
+      "macro_f1_mean": 0.9732239242239242,
+      "macro_f1_std": 0.02647234961079789,
+      "log_loss_mean": 0.31120547457405967,
+      "oof_accuracy": 0.9784172661870504,
+      "oof_macro_f1": 0.9723082215342277
+    },
+    {
+      "key": "fusion_deep_lr",
+      "name": "3-Backbone Fusion (LogReg)",
+      "backbones": [
+        "convnext_tiny",
+        "resnet50",
+        "efficientnet_b0"
+      ],
+      "include_handcrafted": false,
+      "accuracy_mean": 0.973968253968254,
+      "accuracy_std": 0.02419360985503259,
+      "macro_f1_mean": 0.97095818995819,
+      "macro_f1_std": 0.026704974578139654,
+      "log_loss_mean": 0.2772319579124451,
+      "oof_accuracy": 0.9784172661870504,
+      "oof_macro_f1": 0.9723082215342277
+    },
+    {
+      "key": "fusion_deep_svm",
+      "name": "3-Backbone Fusion (RBF SVM)",
+      "backbones": [
+        "convnext_tiny",
+        "resnet50",
+        "efficientnet_b0"
+      ],
+      "include_handcrafted": false,
+      "accuracy_mean": 0.9741269841269843,
+      "accuracy_std": 0.026006999895409128,
+      "macro_f1_mean": 0.9662531912531912,
+      "macro_f1_std": 0.03496288411022193,
+      "log_loss_mean": 0.2834255460201117,
+      "oof_accuracy": 0.9712230215827338,
+      "oof_macro_f1": 0.9594193502862233
+    },
+    {
+      "key": "fusion_hc_ensemble",
+      "name": "Deep+Soil Fusion (Soft Ensemble)",
+      "backbones": [
+        "convnext_tiny",
+        "resnet50",
+        "efficientnet_b0"
+      ],
+      "include_handcrafted": true,
+      "accuracy_mean": 0.9695767195767196,
+      "accuracy_std": 0.028630157160780274,
+      "macro_f1_mean": 0.9646196396196396,
+      "macro_f1_std": 0.03321537717119374,
+      "log_loss_mean": 0.28610724060262244,
+      "oof_accuracy": 0.9712230215827338,
+      "oof_macro_f1": 0.9636610529920074
+    },
+    {
+      "key": "convnext_svm",
+      "name": "ConvNeXt-Tiny (RBF SVM)",
+      "backbones": [
+        "convnext_tiny"
+      ],
+      "include_handcrafted": false,
+      "accuracy_mean": 0.9725925925925927,
+      "accuracy_std": 0.03422327582610473,
+      "macro_f1_mean": 0.9616898656898657,
+      "macro_f1_std": 0.05353959090290387,
+      "log_loss_mean": 0.2942442693759056,
+      "oof_accuracy": 0.9784172661870504,
+      "oof_macro_f1": 0.9730203529223137
+    },
+    {
+      "key": "convnext_lr",
+      "name": "ConvNeXt-Tiny (LogReg)",
+      "backbones": [
+        "convnext_tiny"
+      ],
+      "include_handcrafted": false,
+      "accuracy_mean": 0.961005291005291,
+      "accuracy_std": 0.04084902808021412,
+      "macro_f1_mean": 0.9596366596366598,
+      "macro_f1_std": 0.03780374960769818,
+      "log_loss_mean": 0.3956731927394867,
+      "oof_accuracy": 0.9568345323741008,
+      "oof_macro_f1": 0.9558457843187694
+    },
+    {
+      "key": "fusion_hc_lr",
+      "name": "Deep+Soil Fusion (LogReg)",
+      "backbones": [
+        "convnext_tiny",
+        "resnet50",
+        "efficientnet_b0"
+      ],
+      "include_handcrafted": true,
+      "accuracy_mean": 0.9667195767195769,
+      "accuracy_std": 0.030846333958707086,
+      "macro_f1_mean": 0.9563502793502792,
+      "macro_f1_std": 0.04003915646997818,
+      "log_loss_mean": 0.232758150100708,
+      "oof_accuracy": 0.9640287769784173,
+      "oof_macro_f1": 0.9522289011839158
+    },
+    {
+      "key": "resnet50_lr",
+      "name": "ResNet50-V2 (LogReg)",
+      "backbones": [
+        "resnet50"
+      ],
+      "include_handcrafted": false,
+      "accuracy_mean": 0.9567724867724868,
+      "accuracy_std": 0.035251201147332864,
+      "macro_f1_mean": 0.9525935545935547,
+      "macro_f1_std": 0.038846418784239174,
+      "log_loss_mean": 0.376969221830368,
+      "oof_accuracy": 0.9568345323741008,
+      "oof_macro_f1": 0.952594201554002
+    },
+    {
+      "key": "fusion_hc_svm",
+      "name": "Deep+Soil Fusion (RBF SVM)",
+      "backbones": [
+        "convnext_tiny",
+        "resnet50",
+        "efficientnet_b0"
+      ],
+      "include_handcrafted": true,
+      "accuracy_mean": 0.9566666666666667,
+      "accuracy_std": 0.03555673656390819,
+      "macro_f1_mean": 0.9426276686276686,
+      "macro_f1_std": 0.04900998254621349,
+      "log_loss_mean": 0.3104169320495527,
+      "oof_accuracy": 0.9640287769784173,
+      "oof_macro_f1": 0.9507772093960897
+    },
+    {
+      "key": "effnet_lr",
+      "name": "EfficientNet-B0 (LogReg)",
+      "backbones": [
+        "efficientnet_b0"
+      ],
+      "include_handcrafted": false,
+      "accuracy_mean": 0.950899470899471,
+      "accuracy_std": 0.03238622566599537,
+      "macro_f1_mean": 0.9423603803603804,
+      "macro_f1_std": 0.04016221511469568,
+      "log_loss_mean": 0.3941883194446564,
+      "oof_accuracy": 0.9496402877697842,
+      "oof_macro_f1": 0.9396589244611843
+    },
+    {
+      "key": "resnet50_svm",
+      "name": "ResNet50-V2 (RBF SVM)",
+      "backbones": [
+        "resnet50"
+      ],
+      "include_handcrafted": false,
+      "accuracy_mean": 0.9437566137566137,
+      "accuracy_std": 0.0396474624509512,
+      "macro_f1_mean": 0.9367120287120286,
+      "macro_f1_std": 0.04751287026914245,
+      "log_loss_mean": 0.3280122856252616,
+      "oof_accuracy": 0.9568345323741008,
+      "oof_macro_f1": 0.9490588933492631
+    },
+    {
+      "key": "effnet_svm",
+      "name": "EfficientNet-B0 (RBF SVM)",
+      "backbones": [
+        "efficientnet_b0"
+      ],
+      "include_handcrafted": false,
+      "accuracy_mean": 0.935132275132275,
+      "accuracy_std": 0.03540129360208924,
+      "macro_f1_mean": 0.9160759240759241,
+      "macro_f1_std": 0.053239177058097456,
+      "log_loss_mean": 0.3215077798546564,
+      "oof_accuracy": 0.935251798561151,
+      "oof_macro_f1": 0.9174892911994493
+    },
+    {
+      "key": "hc_et",
+      "name": "Handcrafted (ExtraTrees)",
+      "backbones": [],
+      "include_handcrafted": true,
+      "accuracy_mean": 0.8473015873015872,
+      "accuracy_std": 0.0518276587550715,
+      "macro_f1_mean": 0.8450945307415896,
+      "macro_f1_std": 0.06805413319053112,
+      "log_loss_mean": 0.5589675375681061,
+      "oof_accuracy": 0.8561151079136691,
+      "oof_macro_f1": 0.859691263265621
+    },
+    {
+      "key": "hc_lr",
+      "name": "Handcrafted (LogReg)",
+      "backbones": [],
+      "include_handcrafted": true,
+      "accuracy_mean": 0.843015873015873,
+      "accuracy_std": 0.057046901602026655,
+      "macro_f1_mean": 0.837031413031413,
+      "macro_f1_std": 0.061081021792483065,
+      "log_loss_mean": 0.4011549898982048,
+      "oof_accuracy": 0.8633093525179856,
+      "oof_macro_f1": 0.8555258905924932
+    },
+    {
+      "key": "hc_svm",
+      "name": "Handcrafted (RBF SVM)",
+      "backbones": [],
+      "include_handcrafted": true,
+      "accuracy_mean": 0.833015873015873,
+      "accuracy_std": 0.08170216798886204,
+      "macro_f1_mean": 0.8066392866392867,
+      "macro_f1_std": 0.11182122870665713,
+      "log_loss_mean": 0.6009970849966498,
+      "oof_accuracy": 0.8345323741007195,
+      "oof_macro_f1": 0.8278989040205391
+    }
+  ],
+  "classification_report": {
+    "Alluvial soil": {
+      "precision": 0.9,
+      "recall": 1.0,
+      "f1-score": 0.9473684210526315,
+      "support": 9.0
+    },
+    "Clayey soils": {
+      "precision": 1.0,
+      "recall": 0.9655172413793104,
+      "f1-score": 0.9824561403508771,
+      "support": 29.0
+    },
+    "Laterite soil": {
+      "precision": 0.9655172413793104,
+      "recall": 1.0,
+      "f1-score": 0.9824561403508771,
+      "support": 28.0
+    },
+    "Loamy soil": {
+      "precision": 0.9411764705882353,
+      "recall": 0.9411764705882353,
+      "f1-score": 0.9411764705882353,
+      "support": 17.0
+    },
+    "Sandy loam": {
+      "precision": 1.0,
+      "recall": 0.9615384615384616,
+      "f1-score": 0.9803921568627451,
+      "support": 26.0
+    },
+    "Sandy soil": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 30.0
+    },
+    "accuracy": 0.9784172661870504,
+    "macro avg": {
+      "precision": 0.9677822853279242,
+      "recall": 0.9780386955843346,
+      "f1-score": 0.9723082215342277,
+      "support": 139.0
+    },
+    "weighted avg": {
+      "precision": 0.9793847680476309,
+      "recall": 0.9784172661870504,
+      "f1-score": 0.9785360566036335,
+      "support": 139.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      9,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      28,
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      28,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      16,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      25,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      30
+    ]
+  ],
+  "class_names": [
+    "Alluvial soil",
+    "Clayey soils",
+    "Laterite soil",
+    "Loamy soil",
+    "Sandy loam",
+    "Sandy soil"
+  ],
+  "misclassified_samples": [
+    {
+      "file": "Clayey soils/clay 15.png",
+      "true_label": "Clayey soils",
+      "predicted_label": "Loamy soil",
+      "pred_confidence": 0.3474,
+      "true_prob": 0.306
+    },
+    {
+      "file": "Loamy soil/loamy 1.png",
+      "true_label": "Loamy soil",
+      "predicted_label": "Laterite soil",
+      "pred_confidence": 0.3697,
+      "true_prob": 0.1975
+    },
+    {
+      "file": "Sandy loam/sandy loam 14.png",
+      "true_label": "Sandy loam",
+      "predicted_label": "Alluvial soil",
+      "pred_confidence": 0.4628,
+      "true_prob": 0.3602
+    }
+  ]
+}
